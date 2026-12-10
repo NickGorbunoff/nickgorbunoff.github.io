@@ -34,6 +34,10 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
   margin: 0;
   background-color: var(--canvas);
   color: var(--ink);
@@ -74,6 +78,10 @@ img {
   padding-block: clamp(2.5rem, 6vw, 5.25rem) clamp(3rem, 7vw, 6rem);
 }
 
+.introduction {
+  text-align: center;
+}
+
 .introduction h1 {
   margin: 0;
   color: var(--accent);
@@ -104,6 +112,7 @@ img {
 .contact-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -150,6 +159,33 @@ img {
   object-position: center 28%;
 }
 
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-start: auto;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.footer-note svg {
+  flex-shrink: 0;
+}
+
 @media (width >= 48rem) {
   .home {
     grid-template-columns: minmax(0, 1fr) clamp(13rem, 22vw, 16.5rem);
@@ -157,17 +193,21 @@ img {
     align-items: center;
   }
 
-  .portrait {
-    justify-self: end;
-  }
-}
-
-@media (orientation: portrait) {
   .introduction {
-    text-align: center;
+    text-align: start;
   }
 
   .contact-links {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+
+  .portrait {
+    justify-self: end;
+  }
+
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
   }
 }
