@@ -112,7 +112,7 @@
   </main>
 
   <footer class="site-footer page-width">
-    <p>© 2026 Mykola Horbunov</p>
+    <p>© <span id="copyright-year">2026</span> Mykola Horbunov</p>
     <p class="footer-note">
       Made with curiosity &amp; coffee
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -121,5 +121,8 @@
       </svg>
     </p>
   </footer>
+  <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
