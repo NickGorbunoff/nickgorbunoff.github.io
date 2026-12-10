@@ -74,6 +74,10 @@ img {
   padding-block: clamp(2.5rem, 6vw, 5.25rem) clamp(3rem, 7vw, 6rem);
 }
 
+.introduction {
+  text-align: center;
+}
+
 .introduction h1 {
   margin: 0;
   color: var(--accent);
@@ -104,6 +108,7 @@ img {
 .contact-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -150,6 +155,7 @@ img {
   object-position: center 28%;
 }
 
+
 @media (width >= 48rem) {
   .home {
     grid-template-columns: minmax(0, 1fr) clamp(13rem, 22vw, 16.5rem);
@@ -157,17 +163,15 @@ img {
     align-items: center;
   }
 
-  .portrait {
-    justify-self: end;
-  }
-}
-
-@media (orientation: portrait) {
   .introduction {
-    text-align: center;
+    text-align: start;
   }
 
   .contact-links {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+
+  .portrait {
+    justify-self: end;
   }
 }
