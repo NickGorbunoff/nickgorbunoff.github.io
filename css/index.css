@@ -34,6 +34,10 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
   margin: 0;
   background-color: var(--canvas);
   color: var(--ink);
@@ -155,6 +159,32 @@ img {
   object-position: center 28%;
 }
 
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-start: auto;
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.footer-note svg {
+  flex-shrink: 0;
+}
 
 @media (width >= 48rem) {
   .home {
@@ -173,5 +203,11 @@ img {
 
   .portrait {
     justify-self: end;
+  }
+
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
   }
 }
