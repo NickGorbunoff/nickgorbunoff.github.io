@@ -133,19 +133,14 @@ img {
   text-decoration: none;
 }
 
-.now-value a {
+.now-value a,
+.spotify-link {
   color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
 .contact-links a:hover {
   background-color: var(--hover-surface);
-}
-
-.contact-links a:focus-visible,
-.now-value a:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -166,14 +161,15 @@ img {
   object-position: center 28%;
 }
 
-.now {
+.now,
+.on-repeat {
   grid-column: 1 / -1;
   margin-block-start: var(--space-3);
   padding-block-start: var(--space-4);
   border-block-start: 1px solid var(--rule);
 }
 
-.now-heading h2 {
+.section-heading h2 {
   margin: 0;
   color: var(--accent);
   font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
@@ -182,7 +178,7 @@ img {
   letter-spacing: -0.035em;
 }
 
-.now-heading p {
+.section-heading p {
   margin-block: var(--space-1) 0;
   color: var(--muted);
 }
@@ -237,6 +233,44 @@ img {
   font-size: 0.875rem;
 }
 
+.spotify-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-1);
+  max-inline-size: 540px;
+  margin-block-start: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.spotify-selection p {
+  margin: 0;
+}
+
+.spotify-meta {
+  color: var(--muted);
+}
+
+.spotify-meta,
+.spotify-link {
+  font-size: 0.875rem;
+}
+
+.spotify-embed {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.contact-links a:focus-visible,
+.now-value a:focus-visible,
+.spotify-embed:focus-visible,
+.spotify-link:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
 .site-footer {
   display: flex;
   flex-direction: column;
@@ -266,18 +300,7 @@ img {
 
 @media (width >= 40rem) {
   .now-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  /* Two tracks per card let an incomplete row shift by half a column. */
-  .now-card {
-    grid-column-end: span 2;
-  }
-}
-
-@media (40rem <= width < 75rem) {
-  .now-card:nth-child(odd):last-child {
-    grid-column-start: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -309,14 +332,6 @@ img {
 
 @media (width >= 75rem) {
   .now-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .now-card:nth-child(3n + 1):nth-last-child(2) {
-    grid-column-start: 2;
-  }
-
-  .now-card:nth-child(3n + 1):last-child {
-    grid-column-start: 3;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
